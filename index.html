@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("portfolio-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<title>Jefferson Gomes — Data &amp; AI Engineer | Data Science, Analytics &amp; Machine Learning</title>
+<meta name="description" content="Jefferson Gomes de Almeida, Data &amp; AI Engineer (Data Science, Analytics e Machine Learning). Python, SQL, Scikit-learn, NLP/LLMs, dbt, Airflow, Data Warehouse e Power BI. Disponível para oportunidades remotas. Inglês C1.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+
+<style>
+/* =====================================================================
+   1. DESIGN TOKENS — para mudar o visual, edite só este bloco
+   Luz vinda do canto superior esquerdo. Gradiente térmico = assinatura.
+   Tipografia e espaçamento são FLUIDOS (clamp): crescem suavemente com a tela.
+   ===================================================================== */
+:root{
+  color-scheme:light;
+
+  /* Cores: base neutra quente; terracota é a única cor de destaque */
+  --color-page:#ECEBE7;
+  --color-surface:#F5F3EF;
+  --color-well:#E5E2DC;
+  --color-line:#D8D4CC;
+  --color-photo:#E5E2DC;
+  --color-text:#252824;
+  --color-muted:#68675F;
+  --color-terracotta:#C66B48;
+  --color-terracotta-deep:#A94F3D;
+  --color-copper:#D18A63;
+  --color-accent:var(--color-terracotta-deep);   /* texto em destaque (contraste AA) */
+  --color-on-accent:#1E201D;
+  --color-danger:#b42318;
+  --color-focus:var(--color-terracotta-deep);
+
+  /* Gradiente térmico: usado somente no botão principal do hero */
+  --gradient-primary:linear-gradient(110deg,#D97745,#C65B4B);
+
+  /* Espaçamento fluido */
+  --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem;
+  --space-5:clamp(1.125rem,1rem + .6vw,1.5rem);
+  --space-6:clamp(1.5rem,1.2rem + 1.2vw,2rem);
+  --space-7:clamp(2rem,1.4rem + 2.4vw,3rem);
+  --space-8:clamp(2.5rem,1.6rem + 4vw,4.5rem);
+  --gutter:clamp(1rem,.5rem + 2.2vw,1.75rem);
+
+  /* Tipografia fluida (escala ~1,25) */
+  --font-sans:Manrope,system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --text-xs:.75rem;
+  --text-sm:clamp(.8125rem,.79rem + .12vw,.875rem);
+  --text-base:clamp(.9375rem,.91rem + .15vw,1rem);
+  --text-lead:clamp(1rem,.95rem + .3vw,1.125rem);
+  --text-md:clamp(1.125rem,1.05rem + .4vw,1.25rem);
+  --text-lg:clamp(1.3rem,1.15rem + .7vw,1.5625rem);
+  --text-xl:clamp(1.6rem,1.25rem + 1.6vw,1.9375rem);
+  --text-display:clamp(2.25rem,1.5rem + 3.8vw,4.25rem);
+  --weight-regular:400; --weight-medium:500; --weight-semibold:600; --weight-bold:700; --weight-black:800;
+  --tracking-tight:-.03em; --tracking-wide:.08em;
+
+  /* Bordas */
+  --radius-md:.875rem; --radius-lg:1.25rem; --radius-xl:2rem; --radius-pill:999px;
+
+  /* Sombras quentes e sutis (4 níveis); luz vinda do canto superior esquerdo */
+  --highlight:inset 1px 1px 0 rgba(255,255,255,.7);
+  --edge:0 0 0 1px rgba(216,212,204,.55);
+  --shadow-raised:var(--edge),6px 6px 16px rgba(110,98,84,.15),-4px -4px 12px rgba(255,255,255,.7),var(--highlight);
+  --shadow-soft:var(--edge),4px 4px 10px rgba(110,98,84,.11),-3px -3px 8px rgba(255,255,255,.65),var(--highlight);
+  --shadow-inset:inset 2px 2px 5px rgba(110,98,84,.12),inset -2px -2px 5px rgba(255,255,255,.65);
+  --shadow-hover:var(--edge),6px 6px 14px rgba(110,98,84,.14),-4px -4px 10px rgba(255,255,255,.7),var(--highlight);
+  --shadow-lift:var(--edge),8px 8px 18px rgba(110,98,84,.17),-5px -5px 14px rgba(255,255,255,.72),var(--highlight);
+  --shadow-cta:0 4px 10px rgba(198,91,75,.22),inset 1px 1px 0 rgba(255,255,255,.3);
+
+  /* Layout, toque e movimento */
+  --container:1120px; --tap:2.75rem;
+  --ease-out:cubic-bezier(.22,.61,.36,1); --duration:.28s; --duration-slow:.45s; --transition:var(--duration) var(--ease-out);
+}
+@media(min-width:1600px){:root{--container:1240px}}
+
+/* Modo escuro opcional (botão no menu): mesmos tons quentes e o mesmo terracota, em superfícies escuras */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --color-page:#1B1A18; --color-surface:#252320; --color-well:#1D1C1A; --color-line:#3A3733; --color-photo:#33302B;
+  --color-text:#EDEAE4; --color-muted:#A9A498;
+  --color-accent:var(--color-copper); --color-focus:var(--color-copper); --color-danger:#E8806F;
+  --highlight:inset 1px 1px 0 rgba(255,255,255,.06);
+  --edge:0 0 0 1px rgba(255,255,255,.05);
+  --shadow-raised:var(--edge),6px 6px 16px rgba(0,0,0,.4),-4px -4px 12px rgba(255,255,255,.03),var(--highlight);
+  --shadow-soft:var(--edge),4px 4px 10px rgba(0,0,0,.35),-3px -3px 8px rgba(255,255,255,.03),var(--highlight);
+  --shadow-inset:inset 2px 2px 5px rgba(0,0,0,.4),inset -2px -2px 5px rgba(255,255,255,.03);
+  --shadow-hover:var(--edge),6px 6px 14px rgba(0,0,0,.4),-4px -4px 10px rgba(255,255,255,.035),var(--highlight);
+  --shadow-lift:var(--edge),8px 8px 18px rgba(0,0,0,.45),-5px -5px 14px rgba(255,255,255,.04),var(--highlight);
+  --shadow-cta:0 4px 10px rgba(0,0,0,.35),inset 1px 1px 0 rgba(255,255,255,.25);
+}
+
+/* =====================================================================
+   2. BASE
+   ===================================================================== */
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-sans);font-size:var(--text-base);background:var(--color-page);color:var(--color-text);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;padding:0}
+img{max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}
+.container{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.text-accent{color:var(--color-accent)}
+.surface-raised{background:var(--color-surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-raised)}
+.surface-soft{background:var(--color-surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft)}
+.meta{font-family:var(--font-mono);font-size:var(--text-xs);font-weight:var(--weight-medium);color:var(--color-muted)}
+.meta--body{margin-top:var(--space-2);font-family:var(--font-sans);font-size:var(--text-base);font-weight:var(--weight-regular)}
+.skip-link{position:absolute;left:var(--space-3);top:-4rem;z-index:30;padding:var(--space-3) var(--space-4);border-radius:var(--radius-pill);background:var(--color-text);color:var(--color-page);font-weight:var(--weight-bold);transition:top var(--transition)}
+.skip-link:focus{top:var(--space-3)}
+
+/* =====================================================================
+   3. COMPONENTES
+   ===================================================================== */
+/* Navegação: pílula central no desktop, barra com botão "Menu" no mobile */
+.nav{display:flex;align-items:center;position:sticky;top:var(--space-3);z-index:10;width:fit-content;max-width:calc(100% - 2 * var(--gutter));margin:var(--space-3) auto 0;border-radius:var(--radius-pill);padding:var(--space-2)}
+.nav__brand,.nav__toggle{display:none}
+.nav__list{display:flex;gap:var(--space-1);font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--color-muted)}
+.nav__link{display:flex;align-items:center;min-height:var(--tap);padding:0 var(--space-4);border-radius:var(--radius-pill);transition:var(--transition)}
+.nav__link{position:relative}
+.nav__link:hover{box-shadow:var(--shadow-inset);color:var(--color-text)}
+.nav__link[aria-current]{color:var(--color-text)}
+.nav__toggle{align-items:center;gap:var(--space-2);min-height:var(--tap);min-width:var(--tap);justify-content:center;padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);background:var(--color-surface);box-shadow:var(--shadow-soft);font:var(--weight-bold) var(--text-sm) var(--font-sans);color:var(--color-text);cursor:pointer}
+.nav__toggle[aria-expanded="true"]{box-shadow:var(--shadow-inset)}
+.nav__bars{width:1.125rem;height:2px;border-radius:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+.nav__brand-full{display:none}
+.nav__brand-short{display:inline}
+.nav__tools{display:flex;align-items:center;gap:var(--space-1);margin-left:var(--space-2);padding-left:var(--space-2);border-left:1px solid var(--color-line)}
+.nav__tool{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-width:var(--tap);min-height:var(--tap);padding:0 var(--space-3);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--color-muted);font:var(--weight-bold) var(--text-sm) var(--font-sans);cursor:pointer;transition:var(--transition)}
+.nav__tool:hover{box-shadow:var(--shadow-inset);color:var(--color-text)}
+.nav__tool svg{width:1.25rem;height:1.25rem;flex:none}
+.nav__tool .flag{width:1.5rem;height:1rem;border-radius:3px;box-shadow:0 0 0 1px var(--color-line)}
+
+/* Botões (alvo de toque mínimo de 44px): primário > secundário > discreto */
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.actions--hero{margin-top:var(--space-6)}
+.actions--hero .btn{padding:0 var(--space-4)}
+.actions--center{justify-content:center;margin-bottom:var(--space-5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);padding:0 var(--space-5);font:var(--weight-bold) var(--text-sm) var(--font-sans);text-align:center;border-radius:var(--radius-pill);border:0;cursor:pointer;color:var(--color-text);background:var(--color-surface);box-shadow:var(--shadow-soft);transition:transform var(--transition),box-shadow var(--transition),background-position .5s var(--ease-out),background-color var(--transition),color var(--transition)}
+.btn:active{box-shadow:var(--shadow-inset);transform:none}
+.btn--primary{background:var(--gradient-primary);background-size:160% 100%;background-position:0 50%;color:var(--color-on-accent);box-shadow:var(--shadow-cta)}
+.btn--quiet{background:transparent;box-shadow:none;border:1px solid var(--color-line);color:var(--color-muted)}
+.btn--quiet:hover{color:var(--color-text);background:var(--color-surface)}
+.btn--sm{padding:0 var(--space-4);font-size:var(--text-xs)}
+
+/* Hero (maior destaque) */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--space-7);align-items:center;padding:var(--space-8) 0 var(--space-4)}
+.hero__status{display:inline-flex;align-items:center;gap:var(--space-2);max-width:100%;line-height:1.4;font-size:var(--text-xs);font-weight:var(--weight-semibold);padding:var(--space-2) var(--space-4);border-radius:var(--radius-pill);border:1px solid var(--color-line);color:var(--color-muted);margin-bottom:var(--space-5)}
+.hero__status::before{content:"";flex:none;width:.5rem;height:.5rem;border-radius:50%;background:var(--color-terracotta)}
+.hero__name{font-size:var(--text-display);line-height:1.05;font-weight:var(--weight-black);letter-spacing:var(--tracking-tight);overflow-wrap:break-word}
+.hero__role{font-size:var(--text-md);font-weight:var(--weight-semibold);margin:var(--space-4) 0 var(--space-3)}
+.hero__summary{font-size:var(--text-lead);color:var(--color-muted);max-width:36rem}
+.hero__focus{margin-top:var(--space-4)}
+.hero__photo{justify-self:center;width:min(100%,clamp(15rem,30vw,25rem));padding:.5rem;border-radius:var(--radius-xl);background:var(--color-surface);box-shadow:var(--shadow-raised)}
+.hero__photo img{display:block;width:100%;height:auto;border-radius:calc(var(--radius-xl) - .5rem);background:var(--color-photo)}
+
+/* Estatísticas: um único painel com divisórias */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));margin:var(--space-6) 0 0;padding:var(--space-3) 0}
+.stats__item{padding:var(--space-3) var(--space-4);text-align:center}
+.stats__item + .stats__item{border-left:1px solid var(--color-line)}
+.stats__value{display:block;font-size:var(--text-lg);font-weight:var(--weight-black);letter-spacing:var(--tracking-tight)}
+.stats__label{font-size:var(--text-xs);color:var(--color-muted);font-weight:var(--weight-medium)}
+
+/* Seções */
+.section{padding:var(--space-7) 0}
+.section__title{font-size:var(--text-xl);font-weight:var(--weight-black);letter-spacing:var(--tracking-tight);margin-bottom:var(--space-5)}
+.section__title::before{content:"";display:block;width:2.5rem;height:4px;border-radius:4px;background:var(--color-terracotta);margin-bottom:var(--space-3)}
+.section__title--center{text-align:center}
+.section__title--center::before{margin-inline:auto}
+.section--quiet .section__title{font-size:var(--text-md);margin-bottom:var(--space-4)}
+.section--quiet .section__title::before{width:1.5rem;height:3px}
+.grid{display:grid;gap:var(--space-4)}
+.grid--feature{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:var(--space-5)}
+.grid--skills{grid-template-columns:1fr}
+
+/* Cards: destaque (projetos, mesma altura) e suave (experiência) */
+.card{position:relative;display:block;padding:var(--space-5);background:var(--color-surface);border-radius:var(--radius-lg)}
+.card--feature{display:flex;flex-direction:column;--card-pad:var(--space-6);padding:var(--card-pad);box-shadow:var(--shadow-raised);overflow:hidden;transition:transform var(--transition),box-shadow var(--transition),opacity var(--transition)}
+.card--feature::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--color-terracotta)}
+.card__media{margin:calc(var(--card-pad) * -1) calc(var(--card-pad) * -1) var(--space-5);aspect-ratio:16/9;background:var(--color-well)}
+.card__media img{display:block;width:100%;height:100%;object-fit:cover}
+.card--feature .card__title{font-size:var(--text-md);margin:var(--space-2) 0}
+.card--feature .chips{margin-bottom:var(--space-5)}
+.card--soft{box-shadow:var(--shadow-soft);transition:transform var(--transition),box-shadow var(--transition)}
+.card__kicker{font-family:var(--font-mono);font-size:var(--text-xs);font-weight:var(--weight-semibold);text-transform:uppercase;letter-spacing:var(--tracking-wide);color:var(--color-muted)}
+.card__kicker::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--color-terracotta);margin-right:var(--space-2);vertical-align:.05em}
+.card__header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--space-1) var(--space-4)}
+.card__title{font-size:var(--text-md);font-weight:var(--weight-bold);line-height:1.3;letter-spacing:-.01em}
+.card__org{font-weight:var(--weight-bold);font-size:var(--text-sm);color:var(--color-accent)}
+.card__list{margin:var(--space-4) 0 0;padding-left:var(--space-4);list-style:disc;color:var(--color-muted)}
+.card__list li{margin-bottom:var(--space-2)}
+.card__list li::marker{color:var(--color-line)}
+
+/* Linha do tempo */
+.timeline{--tl-gutter:clamp(1.25rem,1rem + 1.5vw,2rem);position:relative;display:grid;gap:var(--space-5);padding-left:var(--tl-gutter)}
+.timeline::before{content:"";position:absolute;left:7px;top:.5rem;bottom:.5rem;width:2px;border-radius:2px;background:var(--color-line)}
+.timeline > .card::before{content:"";position:absolute;left:calc(var(--tl-gutter) * -1 + 1px);top:1.75rem;width:14px;height:14px;border-radius:50%;background:var(--color-terracotta);border:3px solid var(--color-page);box-sizing:border-box;box-shadow:0 0 0 1px var(--color-line);transition:scale var(--transition)}
+
+/* Competências: poços rebaixados com chips em relevo */
+.skill{padding:var(--space-4) var(--space-5) var(--space-5);background:var(--color-well);border-radius:var(--radius-lg);box-shadow:var(--shadow-inset)}
+.skill .card__kicker,.case__label{color:var(--color-text)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4)}
+.chip{font-size:var(--text-xs);font-weight:var(--weight-semibold);line-height:1;padding:var(--space-2) var(--space-3);border-radius:var(--radius-pill);border:1px solid var(--color-line);color:var(--color-muted)}
+.chips--raised .chip{background:var(--color-surface);color:var(--color-text)}
+
+/* Formação: lista discreta */
+.rows{display:grid}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--space-1) var(--space-5);padding:var(--space-4) 0;border-top:1px solid var(--color-line)}
+.row:last-child{border-bottom:1px solid var(--color-line)}
+.row__title{display:block;font-size:var(--text-base);font-weight:var(--weight-bold)}
+.row__org{font-size:var(--text-sm);color:var(--color-muted)}
+.row .meta{max-width:32rem;text-align:right}
+.row--link:hover .row__title{color:var(--color-accent)}
+.badge-live{display:inline-flex;align-items:center;gap:var(--space-1);font-family:var(--font-mono);font-size:var(--text-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);color:var(--color-muted);border:1px solid var(--color-line);padding:2px var(--space-2);border-radius:var(--radius-pill);margin-left:var(--space-2);vertical-align:middle}
+.badge-live::before{content:"";width:.375rem;height:.375rem;border-radius:50%;background:var(--color-terracotta)}
+
+/* Rodapé (discreto), aviso e erro */
+.footer{margin-top:var(--space-6);padding:var(--space-7) 0 var(--space-6);border-top:1px solid var(--color-line);text-align:center;color:var(--color-muted);font-size:var(--text-sm)}
+.footer p{overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:var(--space-5);max-width:calc(100% - 2 * var(--gutter));text-align:center;transform:translate(-50%,90px);padding:var(--space-3) var(--space-5);border-radius:var(--radius-pill);font-weight:var(--weight-semibold);font-size:var(--text-sm);opacity:0;visibility:hidden;transition:transform .3s ease,opacity .3s ease,visibility .3s;z-index:20}
+.toast.is-visible{transform:translate(-50%,0);opacity:1;visibility:visible}
+.error-panel{margin:var(--space-6) 0;padding:var(--space-5);border:2px solid var(--color-danger)}
+.error-panel__title{color:var(--color-danger);font-size:var(--text-md);margin-bottom:var(--space-3)}
+.error-panel ul{list-style:disc;padding-left:var(--space-5);color:var(--color-muted)}
+
+/* =====================================================================
+   3b. MICROINTERAÇÕES — só transform/opacity/translate; hover apenas em dispositivos com mouse
+   ===================================================================== */
+@keyframes rise{from{opacity:0;translate:0 .875rem}to{opacity:1;translate:0 0}}
+.reveal:not(.is-visible){opacity:0;translate:0 .875rem}
+.reveal.is-visible{animation:rise .6s var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 70ms)}
+.section__title.reveal::before{transform-origin:left;scale:0 1;transition:scale .7s var(--ease-out) .25s}
+.section__title.reveal.is-visible::before{scale:1 1}
+
+/* Indicador da seção ativa (menu) */
+.nav__link::after{content:"";position:absolute;left:50%;bottom:.375rem;width:0;height:3px;border-radius:3px;background:var(--color-terracotta);translate:-50% 0;transition:width var(--transition)}
+.nav__link[aria-current]::after{width:1.25rem}
+
+/* Estudo de caso expansível (altura animada sem JavaScript de medição) */
+.card__actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:auto}
+.btn--toggle::after{content:"";width:.4em;height:.4em;margin-left:.65em;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -.12em;transition:rotate var(--transition),translate var(--transition)}
+.btn--toggle[aria-expanded="true"]::after{rotate:225deg;translate:0 .12em}
+.case{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--duration-slow) var(--ease-out)}
+.case.is-open{grid-template-rows:1fr}
+.case__inner{min-height:0;overflow:hidden;visibility:hidden;opacity:0;transition:visibility 0s linear var(--duration-slow),opacity var(--duration) var(--ease-out)}
+.case.is-open .case__inner{visibility:visible;opacity:1;transition-delay:0s}
+.case__list{display:grid;gap:var(--space-3);padding:var(--space-4);margin-bottom:var(--space-5);border-radius:var(--radius-md);background:var(--color-well);box-shadow:var(--shadow-inset)}
+.case__label{font-family:var(--font-mono);font-size:var(--text-xs);font-weight:var(--weight-semibold);text-transform:uppercase;letter-spacing:var(--tracking-wide);color:var(--color-muted)}
+.case__item p{font-size:var(--text-sm)}
+
+/* Feedback ao copiar o e-mail */
+.btn.is-copied{box-shadow:var(--shadow-inset);color:var(--color-text);pointer-events:none}
+.btn.is-copied::before{content:"";width:.35em;height:.7em;margin-right:.65em;border:solid var(--color-terracotta-deep);border-width:0 2.5px 2.5px 0;rotate:45deg;translate:0 -.1em}
+
+@media (hover:hover){
+  .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-hover)}
+  .btn--primary:hover{background-position:100% 50%;box-shadow:0 6px 14px rgba(198,91,75,.26),inset 1px 1px 0 rgba(255,255,255,.3)}
+  .btn--quiet:hover{box-shadow:none}
+  .btn:active{transform:none;box-shadow:var(--shadow-inset)}
+  .card--soft:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+  .timeline > .card:hover::before{scale:1.25}
+  .card--feature:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+  .grid--feature:has(.card--feature:hover) .card--feature:not(:hover){opacity:.9}
+}
+
+/* =====================================================================
+   4. RESPONSIVO (media queries não aceitam variáveis; breakpoints: 1100, 860, 600)
+   ===================================================================== */
+@media(min-width:600px){.grid--skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.grid--skills{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+
+@media(max-width:860px){
+  /* Menu mobile: barra com botão e painel suspenso */
+  .nav{display:flex;align-items:center;justify-content:space-between;width:auto;max-width:none;margin-inline:var(--gutter);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4)}
+  .nav__brand{display:flex;align-items:center;min-height:var(--tap);min-width:var(--tap);font-weight:var(--weight-black);letter-spacing:var(--tracking-tight)}
+  .nav__toggle{display:inline-flex}
+  .nav__tools{margin-left:auto;padding-left:0;border-left:0}
+  .nav__list{display:none;position:absolute;top:calc(100% + var(--space-2));left:0;right:0;flex-direction:column;padding:var(--space-3);background:var(--color-surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-raised)}
+  .nav.is-open .nav__list{display:flex}
+  .nav__link{min-height:3rem}
+  .nav__link::after{left:var(--space-4);translate:0 0}
+
+  /* Hero reorganizado: foto compacta no topo, texto logo abaixo */
+  .hero{grid-template-columns:1fr;gap:var(--space-5);padding-top:var(--space-6)}
+  .hero__photo{order:-1;width:clamp(10.5rem,46vw,15rem)}
+  .row .meta{max-width:none}
+}
+@media(max-width:600px){
+  .actions--hero .btn{flex:1 1 calc(50% - var(--space-2))}
+  .actions--hero .btn--primary{flex-basis:100%}
+  .actions--center .btn{flex:1 1 calc(50% - var(--space-2))}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats__item + .stats__item{border-left:0}
+  .stats__item:nth-child(even){border-left:1px solid var(--color-line)}
+  .stats__item:nth-child(n+3){border-top:1px solid var(--color-line)}
+  .row{flex-direction:column}
+  .row .meta{text-align:left}
+  .card--feature{--card-pad:var(--space-5)}
+}
+@media(min-width:481px){.nav__brand-full{display:inline}.nav__brand-short{display:none}}
+@media(max-width:480px){
+  .nav__toggle{padding:0 var(--space-3)}
+  .nav__toggle-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1!important;translate:none!important}
+  .section__title.reveal::before{scale:1 1!important}
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">Pular para o conteúdo</a>
+<nav class="nav surface-soft" id="nav" aria-label="Seções" data-i18n-attr="aria-label:navLabel">
+  <a class="nav__brand" href="#inicio" aria-label="Jefferson Gomes, ir ao topo" data-i18n-attr="aria-label:brandLabel"><span class="nav__brand-full">Jefferson Gomes</span><span class="nav__brand-short" aria-hidden="true">JG</span></a>
+  <ul class="nav__list" id="nav-list"></ul>
+  <div class="nav__tools">
+    <button class="nav__tool" id="lang-toggle" type="button"></button>
+    <button class="nav__tool" id="theme-toggle" type="button"></button>
+    <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list"><span class="nav__bars" aria-hidden="true"></span><span class="nav__toggle-label" data-i18n="menu">Menu</span></button>
+  </div>
+</nav>
+
+<main class="container" id="main" tabindex="-1">
+  <header class="hero" id="inicio">
+    <div>
+      <span class="hero__status" id="hero-status"></span>
+      <h1 class="hero__name" id="hero-name"></h1>
+      <p class="hero__role" id="hero-role"></p>
+      <p class="hero__summary" id="hero-summary"></p>
+      <ul class="chips hero__focus" id="hero-focus" aria-label="Principais tecnologias" data-i18n-attr="aria-label:focusLabel"></ul>
+      <div class="actions actions--hero" id="hero-actions"></div>
+    </div>
+    <div class="hero__photo"><img src="foto.png" alt="Jefferson Gomes, Data &amp; AI Engineer" data-i18n-attr="alt:photoAlt" width="475" height="475" decoding="async" fetchpriority="high"></div>
+  </header>
+  <div class="stats surface-soft" id="stats"></div>
+  <div id="sections"></div>
+</main>
+
+<footer class="footer" id="contato"><div class="container">
+  <h2 class="section__title section__title--center" data-i18n="footerTitle">Aberto a oportunidades remotas</h2>
+  <div class="actions actions--center" id="footer-actions"></div>
+  <p id="footer-note"></p>
+</div></footer>
+
+<div class="toast surface-soft" id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="container">Jefferson Gomes de Almeida — Data &amp; AI Engineer (Data Science, Analytics e Machine Learning), disponível para oportunidades remotas. jeffersongomesdamd@gmail.com · Campina Grande, PB. Ative o JavaScript para ver o portfólio completo. / Enable JavaScript to see the full portfolio.</p></noscript>
+
+<!-- =====================================================================
+ ✏️ DADOS — edite só estes dois blocos (JSON puro: aspas duplas, sem vírgula após o último item).
+ "data-pt" é o site em português e "data-en" é o site em inglês: mantenha os dois com a mesma estrutura
+ (mesma quantidade de experiências, projetos, competências etc.; se faltar item em um idioma, a página avisa).
+ - Nova experiência: copie um item de "experience" e cole no TOPO dos dois blocos (end: null = atual).
+ - Nova formação: item em "education" ("live": true = em andamento; "academic": true = entra nos dados estruturados).
+ - Projeto: "repo" (link do repositório) e "live" (aplicação publicada) são opcionais; vazio ou ausente oculta o botão.
+ - Projeto: "image" (opcional) mostra a prévia no topo do card: {"src": "projeto.png", "alt": "descrição"}.
+ - Projeto: "case" (opcional) cria o estudo de caso expansível, uma lista de {"t": título, "p": texto}.
+ - "ui" guarda os textos fixos do site (menu, botões, títulos) em cada idioma.
+ - Se o JSON tiver erro, a página mostra exatamente o que corrigir.
+ ====================================================================== -->
+<script type="application/json" id="data-pt">{
+ "name": "Jefferson Gomes de Almeida",
+ "role": "Data & AI Engineer | Data Science, Analytics & Machine Learning",
+ "status": "Disponível para oportunidades remotas · Cursando Especialista em IA (Alura)",
+ "summary": "Trabalho com dados e IA do tratamento da informação até a entrega analítica: pipelines e Data Warehouse com dbt e Airflow, modelos de Machine Learning para classificação e soluções com NLP e LLMs. Atuei em laboratórios da UFCG/UEPB, onde também liderei tecnicamente uma equipe de IA, e em BI na Proxxima Telecom. Bacharel em Ciência da Computação, pós-graduado em Data Science, inglês C1. Busco oportunidades remotas.",
+ "focus": ["Python","SQL","Machine Learning","Scikit-learn","NLP e LLMs","dbt","Apache Airflow","Data Warehouse","PostgreSQL","Power BI"],
+ "email": "jeffersongomesdamd@gmail.com",
+ "whatsapp": "5583986040568",
+ "phone": "+55 (83) 98604-0568",
+ "location": "Campina Grande, PB, Brasil",
+ "stats": [
+  {"v": "3+", "l": "anos de experiência com dados"},
+  {"v": "C1", "l": "inglês avançado"},
+  {"v": "9,14", "l": "CRA em Ciência da Computação"},
+  {"v": "Pós", "l": "em Data Science"}
+ ],
+ "links": {
+  "linkedin": "https://www.linkedin.com/in/jefferson-gomes-raiobrine/",
+  "github": "https://github.com/jeffersongomesdamd",
+  "instagram": "https://www.instagram.com/jefftheson_/",
+  "certificates": "https://drive.google.com/drive/folders/1ry2mHuQDDxObF8MCtREbpKeii0M-Dsjd?usp=sharing",
+  "cv": "Jefferson_Gomes_CV.pdf"
+ },
+ "experience": [
+  {"role": "Analista de Sistemas BI", "org": "Proxxima Telecom", "start": "2026-08", "end": "2026-11", "place": "Campina Grande, PB · Presencial",
+   "bullets": ["Estruturei o Data Warehouse com dbt e Apache Airflow, seguindo a Arquitetura Medalhão (Bronze, Silver e Gold), para disponibilizar os dados às análises.",
+    "Desenvolvi processos de extração, transformação e preparação de dados com Python e SQL, integrando APIs, bancos de dados e planilhas.",
+    "Modelei tabelas fato e dimensão e desenvolvi métricas e KPIs para apoiar decisões de negócio.",
+    "Implementei validações de qualidade para tornar os dados usados nas análises mais consistentes e confiáveis."],
+   "tags": ["Python","SQL","dbt","Apache Airflow","Data Warehouse","Arquitetura Medalhão","Modelagem dimensional","KPIs","Qualidade de dados"]},
+  {"role": "AI Trainer, Robotics e AI Data", "org": "micro1", "start": "2026-08", "end": "2026-11", "place": "Remoto",
+   "bullets": ["Coletei dados visuais por gravações em primeira pessoa de atividades cotidianas, seguindo tarefas e instruções estruturadas.",
+    "Produzi vídeos para datasets de treinamento e avaliação de sistemas de robótica e IA, incluindo abordagens de Vision-Language-Action (VLA) e Embodied AI.",
+    "Segui protocolos padronizados de execução, enquadramento e consistência, com controle de qualidade dos dados coletados."],
+   "tags": ["Embodied AI","Vision-Language-Action","Datasets","Qualidade de dados"]},
+  {"role": "Software e AI Development", "org": "LACINA, UFCG", "start": "2024-11", "end": "2025-10", "place": "Campina Grande, PB · Híbrido",
+   "bullets": ["Desenvolvi soluções com NLP e LLMs para automatizar processos e analisar dados textuais, adaptando-as às necessidades de cada projeto com engenharia de prompts.",
+    "Criei heurísticas e pipelines de processamento e classificação de textos com Python, Pandas e PostgreSQL.",
+    "Liderei tecnicamente a equipe de IA: orientei desenvolvedores, priorizei demandas e organizei as entregas em ciclos ágeis.",
+    "Apresentei resultados técnicos e funcionais a stakeholders e clientes, contribuindo para a definição e a evolução das soluções."],
+   "tags": ["NLP","LLMs","Engenharia de Prompt","Python","Pandas","PostgreSQL","Liderança técnica"]},
+  {"role": "Cientista de Dados", "org": "NUTES, UFCG/UEPB", "start": "2022-06", "end": "2024-10", "place": "Campina Grande, PB · Híbrido",
+   "bullets": ["Desenvolvi e avaliei modelos de Machine Learning para classificação de dados fiscais, com experimentos, ajustes e análise de desempenho.",
+    "Limpei, estruturei e padronizei dados de pautas fiscais da SEFAZ, preparando-os para análise e classificação automatizada.",
+    "Consultei e processei dados em PostgreSQL, Apache Drill e ClickHouse, incluindo arquivos Parquet.",
+    "Participei de um projeto de Computer Vision aplicado à saúde (análise de feridas), contribuindo com decisões técnicas e com a organização da equipe."],
+   "tags": ["Machine Learning","Scikit-learn","Python","Pandas","PostgreSQL","ClickHouse","Apache Drill","Parquet","Computer Vision"]},
+  {"role": "Back-end Developer", "org": "NUTES, UFCG/UEPB", "start": "2023-06", "end": "2023-12", "place": "Campina Grande, PB · Híbrido",
+   "bullets": ["Desenvolvi e validei APIs REST com Flask e Postman para integrar e disponibilizar dados em aplicações.",
+    "Escrevi consultas SQL e automatizei extrações de dados em CSV para apoiar análises e o consumo das informações."],
+   "tags": ["Flask","APIs REST","SQL","Postman"]}
+ ],
+ "skills": [
+  {"t": "Dados e Programação", "l": ["Python","SQL","Pandas","NumPy","Jupyter Notebook"]},
+  {"t": "Machine Learning", "l": ["Scikit-learn","Classificação","Modelagem preditiva","Avaliação de modelos","Análise exploratória"]},
+  {"t": "NLP, LLMs e IA", "l": ["NLP","LLMs","Engenharia de Prompt","Classificação de texto","Computer Vision"]},
+  {"t": "Engenharia de Dados", "l": ["dbt","Apache Airflow","Data Warehouse","Arquitetura Medalhão","Modelagem dimensional","ETL/ELT","Data Pipelines","Apache Parquet"]},
+  {"t": "Bancos de Dados", "l": ["PostgreSQL","ClickHouse","MySQL","Apache Drill"]},
+  {"t": "BI e Visualização", "l": ["Power BI","Grafana","Tableau"]},
+  {"t": "Desenvolvimento e Ferramentas", "l": ["Flask","APIs REST","Git","GitHub","Jira","Figma","Postman"]},
+  {"t": "Idiomas", "l": ["Inglês (C1)","Português (nativo)","Espanhol (básico)","Japonês (básico)"]}
+ ],
+ "projects": [
+  {"name": "Credit Card Fraud Detection", "kind": "Machine Learning",
+   "desc": "Classificação de transações fraudulentas: análise exploratória, preparação dos dados, tratamento do desbalanceamento de classes e avaliação dos modelos com Precision, Recall e F1-score.",
+   "tags": ["Python","Scikit-learn","Classificação","Machine Learning"], "repo": "",
+   "case": [
+    {"t": "Objetivo", "p": "Identificar transações fraudulentas em dados de cartão de crédito."},
+    {"t": "Preparação", "p": "Análise exploratória, preparação dos dados e tratamento do desbalanceamento de classes."},
+    {"t": "Modelagem e avaliação", "p": "Treino e avaliação de modelos de classificação com Precision, Recall e F1-score."}]},
+  {"name": "CyberReview", "kind": "Plataforma social gamificada",
+   "desc": "Aplicação web com autenticação, Row Level Security e recursos de gamificação.",
+   "tags": ["Next.js","TypeScript","Supabase","PostgreSQL"], "repo": "", "live": "https://cyberreview.vercel.app/",
+   "case": [
+    {"t": "Stack", "p": "Next.js e TypeScript no front-end, com Supabase e PostgreSQL como base de dados."},
+    {"t": "Segurança", "p": "Autenticação de usuários e Row Level Security para controlar o acesso aos dados."},
+    {"t": "Engajamento", "p": "Recursos de gamificação integrados à plataforma social."}]}
+ ],
+ "education": [
+  {"t": "Pós-graduação em Data Science", "o": "Descomplica", "p": "2024 a 2025", "academic": true},
+  {"t": "Bacharelado em Ciência da Computação", "o": "UEPB", "p": "2019 a 2023 · CRA 9,14/10", "academic": true},
+  {"t": "Especialista em IA", "o": "Alura", "p": "Início em novembro de 2026 · em andamento", "live": true, "academic": true},
+  {"t": "Lean Six Sigma Yellow Belt", "o": "FM2S", "p": "2026"},
+  {"t": "Microsoft e LinkedIn", "o": "Certificações", "p": "Fundamentos para Análise de Dados; Explore a IA Generativa para Produtividade; Fundamentos para uma Carreira em IA"}
+ ],
+ "ui": {
+  "pageTitle": "Jefferson Gomes — Data & AI Engineer | Data Science, Analytics & Machine Learning",
+  "metaDescription": "Jefferson Gomes de Almeida, Data & AI Engineer (Data Science, Analytics e Machine Learning). Python, SQL, Scikit-learn, NLP/LLMs, dbt, Airflow, Data Warehouse e Power BI. Disponível para oportunidades remotas. Inglês C1.",
+  "skip": "Pular para o conteúdo", "navLabel": "Seções", "brandLabel": "Jefferson Gomes, ir ao topo", "menu": "Menu",
+  "footerTitle": "Aberto a oportunidades remotas", "photoAlt": "Jefferson Gomes, Data & AI Engineer", "focusLabel": "Principais tecnologias",
+  "whatsappHero": "Falar no WhatsApp", "whatsapp": "WhatsApp", "cv": "Baixar currículo (PDF)", "copyEmail": "Copiar e-mail",
+  "copied": "Copiado", "toastCopied": "E-mail copiado:", "waMessage": "Olá, {name}! Vi seu portfólio e gostaria de conversar sobre uma oportunidade.",
+  "caseOpen": "Ver estudo de caso", "caseClose": "Ocultar estudo de caso", "liveBtn": "Ver aplicação →", "repoBtn": "Ver repositório →",
+  "certificates": "Certificados", "certificatesAll": "Ver todos →", "inProgress": "EM ANDAMENTO", "present": "atual", "to": "a",
+  "langSwitch": "Read this site in English", "themeToDark": "Ativar modo escuro", "themeToLight": "Ativar modo claro",
+  "nav": {"projects": "Projetos", "experience": "Experiência", "skills": "Competências", "education": "Formação", "contact": "Contato"},
+  "sections": {"projects": "Projetos", "experience": "Experiência", "skills": "Competências", "education": "Formação e certificações"},
+  "months": ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"]
+ }
+}</script>
+<script type="application/json" id="data-en">{
+ "name": "Jefferson Gomes de Almeida",
+ "role": "Data & AI Engineer | Data Science, Analytics & Machine Learning",
+ "status": "Available for remote opportunities · Studying AI Specialist (Alura)",
+ "summary": "I work with data and AI from information handling through to analytical delivery: pipelines and Data Warehouse with dbt and Airflow, Machine Learning models for classification, and NLP and LLM solutions. I worked in UFCG/UEPB labs, where I also technically led an AI team, and in BI at Proxxima Telecom. B.Sc. in Computer Science, postgraduate degree in Data Science, English C1. I am looking for remote opportunities.",
+ "focus": ["Python","SQL","Machine Learning","Scikit-learn","NLP & LLMs","dbt","Apache Airflow","Data Warehouse","PostgreSQL","Power BI"],
+ "email": "jeffersongomesdamd@gmail.com",
+ "whatsapp": "5583986040568",
+ "phone": "+55 (83) 98604-0568",
+ "location": "Campina Grande, PB, Brazil",
+ "stats": [
+  {"v": "3+", "l": "years of experience with data"},
+  {"v": "C1", "l": "advanced English"},
+  {"v": "9.14", "l": "GPA (CRA) in Computer Science"},
+  {"v": "Postgrad", "l": "in Data Science"}
+ ],
+ "links": {
+  "linkedin": "https://www.linkedin.com/in/jefferson-gomes-raiobrine/",
+  "github": "https://github.com/jeffersongomesdamd",
+  "instagram": "https://www.instagram.com/jefftheson_/",
+  "certificates": "https://drive.google.com/drive/folders/1ry2mHuQDDxObF8MCtREbpKeii0M-Dsjd?usp=sharing",
+  "cv": "Jefferson_Gomes_CV.pdf"
+ },
+ "experience": [
+  {"role": "BI Systems Analyst", "org": "Proxxima Telecom", "start": "2026-08", "end": "2026-11", "place": "Campina Grande, PB · On-site",
+   "bullets": ["Built the Data Warehouse with dbt and Apache Airflow, following the Medallion Architecture (Bronze, Silver and Gold), to make data available for analysis.",
+    "Developed data extraction, transformation and preparation processes with Python and SQL, integrating APIs, databases and spreadsheets.",
+    "Modeled fact and dimension tables and developed metrics and KPIs to support business decisions.",
+    "Implemented quality validations to make the data used in analyses more consistent and reliable."],
+   "tags": ["Python","SQL","dbt","Apache Airflow","Data Warehouse","Medallion Architecture","Dimensional modeling","KPIs","Data quality"]},
+  {"role": "AI Trainer, Robotics & AI Data", "org": "micro1", "start": "2026-08", "end": "2026-11", "place": "Remote",
+   "bullets": ["Collected first-person visual data by recording everyday activities, following structured tasks and instructions.",
+    "Produced videos for training and evaluation datasets for robotics and AI systems, including Vision-Language-Action (VLA) and Embodied AI approaches.",
+    "Followed standardized protocols for execution, framing and consistency, with quality control of the collected data."],
+   "tags": ["Embodied AI","Vision-Language-Action","Datasets","Data quality"]},
+  {"role": "Software & AI Development", "org": "LACINA, UFCG", "start": "2024-11", "end": "2025-10", "place": "Campina Grande, PB · Hybrid",
+   "bullets": ["Developed NLP and LLM solutions to automate processes and analyze text data, tailoring them to each project's needs through prompt engineering.",
+    "Created heuristics and text processing and classification pipelines with Python, Pandas and PostgreSQL.",
+    "Technically led the AI team: mentored developers, prioritized demands and organized deliveries in agile cycles.",
+    "Presented technical and functional results to stakeholders and clients, contributing to the definition and evolution of the solutions."],
+   "tags": ["NLP","LLMs","Prompt Engineering","Python","Pandas","PostgreSQL","Technical leadership"]},
+  {"role": "Data Scientist", "org": "NUTES, UFCG/UEPB", "start": "2022-06", "end": "2024-10", "place": "Campina Grande, PB · Hybrid",
+   "bullets": ["Developed and evaluated Machine Learning models for classifying tax data, with experiments, tuning and performance analysis.",
+    "Cleaned, structured and standardized SEFAZ tax guideline data, preparing it for analysis and automated classification.",
+    "Queried and processed data in PostgreSQL, Apache Drill and ClickHouse, including Parquet files.",
+    "Took part in a Computer Vision project applied to healthcare (wound analysis), contributing to technical decisions and team organization."],
+   "tags": ["Machine Learning","Scikit-learn","Python","Pandas","PostgreSQL","ClickHouse","Apache Drill","Parquet","Computer Vision"]},
+  {"role": "Back-end Developer", "org": "NUTES, UFCG/UEPB", "start": "2023-06", "end": "2023-12", "place": "Campina Grande, PB · Hybrid",
+   "bullets": ["Developed and validated REST APIs with Flask and Postman to integrate and serve data to applications.",
+    "Wrote SQL queries and automated CSV data extractions to support analysis and data consumption."],
+   "tags": ["Flask","REST APIs","SQL","Postman"]}
+ ],
+ "skills": [
+  {"t": "Data & Programming", "l": ["Python","SQL","Pandas","NumPy","Jupyter Notebook"]},
+  {"t": "Machine Learning", "l": ["Scikit-learn","Classification","Predictive modeling","Model evaluation","Exploratory analysis"]},
+  {"t": "NLP, LLMs & AI", "l": ["NLP","LLMs","Prompt Engineering","Text classification","Computer Vision"]},
+  {"t": "Data Engineering", "l": ["dbt","Apache Airflow","Data Warehouse","Medallion Architecture","Dimensional modeling","ETL/ELT","Data Pipelines","Apache Parquet"]},
+  {"t": "Databases", "l": ["PostgreSQL","ClickHouse","MySQL","Apache Drill"]},
+  {"t": "BI & Visualization", "l": ["Power BI","Grafana","Tableau"]},
+  {"t": "Development & Tools", "l": ["Flask","REST APIs","Git","GitHub","Jira","Figma","Postman"]},
+  {"t": "Languages", "l": ["English (C1)","Portuguese (native)","Spanish (basic)","Japanese (basic)"]}
+ ],
+ "projects": [
+  {"name": "Credit Card Fraud Detection", "kind": "Machine Learning",
+   "desc": "Fraudulent transaction classification: exploratory analysis, data preparation, class imbalance handling and model evaluation with Precision, Recall and F1-score.",
+   "tags": ["Python","Scikit-learn","Classification","Machine Learning"], "repo": "",
+   "case": [
+    {"t": "Objective", "p": "Identify fraudulent transactions in credit card data."},
+    {"t": "Preparation", "p": "Exploratory analysis, data preparation and handling of class imbalance."},
+    {"t": "Modeling and evaluation", "p": "Training and evaluating classification models with Precision, Recall and F1-score."}]},
+  {"name": "CyberReview", "kind": "Gamified social platform",
+   "desc": "Web application with authentication, Row Level Security and gamification features.",
+   "tags": ["Next.js","TypeScript","Supabase","PostgreSQL"], "repo": "", "live": "https://cyberreview.vercel.app/",
+   "case": [
+    {"t": "Stack", "p": "Next.js and TypeScript on the front end, with Supabase and PostgreSQL as the database."},
+    {"t": "Security", "p": "User authentication and Row Level Security to control data access."},
+    {"t": "Engagement", "p": "Gamification features built into the social platform."}]}
+ ],
+ "education": [
+  {"t": "Postgraduate program in Data Science", "o": "Descomplica", "p": "2024 to 2025", "academic": true},
+  {"t": "Bachelor's degree in Computer Science", "o": "UEPB", "p": "2019 to 2023 · GPA (CRA) 9.14/10", "academic": true},
+  {"t": "AI Specialist", "o": "Alura", "p": "Started in November 2026 · in progress", "live": true, "academic": true},
+  {"t": "Lean Six Sigma Yellow Belt", "o": "FM2S", "p": "2026"},
+  {"t": "Microsoft and LinkedIn", "o": "Certifications", "p": "Data Analysis Fundamentals; Explore Generative AI for Productivity; Fundamentals for a Career in AI"}
+ ],
+ "ui": {
+  "pageTitle": "Jefferson Gomes — Data & AI Engineer | Data Science, Analytics & Machine Learning",
+  "metaDescription": "Jefferson Gomes de Almeida, Data & AI Engineer (Data Science, Analytics and Machine Learning). Python, SQL, Scikit-learn, NLP/LLMs, dbt, Airflow, Data Warehouse and Power BI. Available for remote opportunities. English C1.",
+  "skip": "Skip to content", "navLabel": "Sections", "brandLabel": "Jefferson Gomes, back to top", "menu": "Menu",
+  "footerTitle": "Open to remote opportunities", "photoAlt": "Jefferson Gomes, Data & AI Engineer", "focusLabel": "Main technologies",
+  "whatsappHero": "Chat on WhatsApp", "whatsapp": "WhatsApp", "cv": "Résumé (PDF)", "copyEmail": "Copy email",
+  "copied": "Copied", "toastCopied": "Email copied:", "waMessage": "Hi {name}! I saw your portfolio and I'd like to talk about an opportunity.",
+  "caseOpen": "View case study", "caseClose": "Hide case study", "liveBtn": "View live app →", "repoBtn": "View repository →",
+  "certificates": "Certificates", "certificatesAll": "View all →", "inProgress": "IN PROGRESS", "present": "present", "to": "to",
+  "langSwitch": "Ler este site em português", "themeToDark": "Switch to dark mode", "themeToLight": "Switch to light mode",
+  "nav": {"projects": "Projects", "experience": "Experience", "skills": "Skills", "education": "Education", "contact": "Contact"},
+  "sections": {"projects": "Projects", "experience": "Experience", "skills": "Skills", "education": "Education & certifications"},
+  "months": ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+ }
+}</script>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ===================================================================
+     1. CONFIGURAÇÃO
+     =================================================================== */
+  const CONFIG = {
+    languages: ["pt", "en"],
+    storage: { lang: "portfolio-lang", theme: "portfolio-theme" },
+    toastMs: 2200,
+  };
+  const UI_KEYS = ["pageTitle", "metaDescription", "skip", "navLabel", "brandLabel", "menu", "footerTitle", "photoAlt", "focusLabel",
+    "whatsappHero", "whatsapp", "cv", "copyEmail", "copied", "toastCopied", "waMessage", "caseOpen", "caseClose", "liveBtn", "repoBtn",
+    "certificates", "certificatesAll", "inProgress", "present", "to", "langSwitch", "themeToDark", "themeToLight"];
+  const NAV_KEYS = ["projects", "experience", "skills", "education", "contact"];
+  const SECTION_KEYS = ["projects", "experience", "skills", "education"];
+  const state = { lang: "pt", theme: "light", data: {}, d: null, ui: null };
+
+  /* ===================================================================
+     2. ÍCONES (constantes do próprio código; não vêm dos dados)
+     =================================================================== */
+  const NS = 'xmlns="http://www.w3.org/2000/svg"';
+  const STROKE = `${NS} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"`;
+  const ICONS = {
+    "flag-pt": `<svg ${NS} class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#2E9B4F"/><path d="M12 2.2 21.2 8 12 13.8 2.8 8z" fill="#F7D13A"/><circle cx="12" cy="8" r="3.2" fill="#2B4A9C"/></svg>`,
+    "flag-en": `<svg ${NS} class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><g fill="#C8423B"><rect width="24" height="1.23"/><rect y="2.46" width="24" height="1.23"/><rect y="4.92" width="24" height="1.23"/><rect y="7.38" width="24" height="1.23"/><rect y="9.85" width="24" height="1.23"/><rect y="12.31" width="24" height="1.23"/><rect y="14.77" width="24" height="1.23"/></g><rect width="10.5" height="8.6" fill="#2B4A9C"/></svg>`,
+    sun: `<svg ${STROKE}><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`,
+    moon: `<svg ${STROKE}><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8z"/></svg>`,
+  };
+  const icon = (name) => new DOMParser().parseFromString(ICONS[name], "image/svg+xml").documentElement;
+
+  /* ===================================================================
+     3. UTILITÁRIOS (DOM seguro, URLs e armazenamento)
+     =================================================================== */
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get: (key) => { try { return localStorage.getItem(key); } catch { return null; } },
+    set: (key, value) => { try { localStorage.setItem(key, value); } catch { /* sem armazenamento: segue sem salvar */ } },
+  };
+
+  /** Cria elementos sem innerHTML: todo texto entra como nó de texto (sem risco de XSS). */
+  function h(tag, props = {}, ...children) {
+    const el = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (value == null || value === false) continue;
+      if (key.startsWith("on")) throw new Error(`Atributo não permitido: ${key}`);
+      el.setAttribute(key, value === true ? "" : value);
+    }
+    el.append(...children.flat().filter((c) => c != null && c !== false));
+    return el;
+  }
+
+  /** Aceita só https:// (ou caminho relativo, se permitido). Qualquer outra coisa vira null. */
+  function safeUrl(raw, { relative = false } = {}) {
+    if (typeof raw !== "string" || !raw.trim()) return null;
+    const value = raw.trim();
+    if (relative && /^(?![a-z][a-z0-9+.-]*:|\/\/)[\w./-]+$/i.test(value)) return value;
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** Link seguro; links externos abrem em nova aba com rel protegido. Retorna null se a URL for inválida. */
+  function anchor({ url, label, className, relative = false, download = false }) {
+    const href = safeUrl(url, { relative });
+    if (!href) {
+      console.warn(`Link ignorado (URL inválida ou insegura): "${label}"`);
+      return null;
+    }
+    const external = href.startsWith("https:");
+    return h("a", {
+      class: className, href, download,
+      target: external ? "_blank" : null,
+      rel: external ? "noopener noreferrer" : null,
+    }, label);
+  }
+
+  const formatMonth = (ym) => (ym ? `${state.ui.months[Number(ym.slice(5)) - 1]} ${ym.slice(0, 4)}` : state.ui.present);
+  const firstName = (d) => d.name.split(" ")[0];
+
+  /* ===================================================================
+     4. VALIDAÇÃO DOS DADOS (cada idioma + consistência entre eles)
+     =================================================================== */
+  const isText = (v) => typeof v === "string" && v.trim() !== "";
+  const isMonth = (v) => typeof v === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(v);
+
+  function validate(d, lang) {
+    const errors = [];
+    const fail = (path, msg) => errors.push(`[${lang}] ${path}: ${msg}`);
+    const texts = (obj, keys, path) => keys.forEach((k) => { if (!isText(obj?.[k])) fail(`${path}.${k}`, "texto obrigatório"); });
+    const list = (obj, key, path) => {
+      if (!Array.isArray(obj?.[key]) || !obj[key].length || !obj[key].every(isText)) fail(`${path}.${key}`, "lista de textos obrigatória");
+    };
+    const each = (key, check) => {
+      if (!Array.isArray(d[key]) || !d[key].length) return fail(key, "lista obrigatória");
+      d[key].forEach((item, i) => check(item, `${key}[${i}]`));
+    };
+
+    texts(d, ["name", "role", "status", "summary", "email", "whatsapp", "phone", "location"], "raiz");
+    if (isText(d.email) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) fail("email", "formato inválido");
+    if (isText(d.whatsapp) && !/^\d{10,15}$/.test(d.whatsapp)) fail("whatsapp", "use só dígitos com DDI, ex.: 5583...");
+    list(d, "focus", "raiz");
+    texts(d.links, ["linkedin", "github", "instagram", "certificates"], "links");
+    if (d.links?.cv != null && typeof d.links.cv !== "string") fail("links.cv", "deve ser texto");
+
+    if (!d.ui || typeof d.ui !== "object") fail("ui", "objeto obrigatório");
+    else {
+      texts(d.ui, UI_KEYS, "ui"); texts(d.ui.nav, NAV_KEYS, "ui.nav"); texts(d.ui.sections, SECTION_KEYS, "ui.sections");
+      if (!Array.isArray(d.ui.months) || d.ui.months.length !== 12 || !d.ui.months.every(isText)) fail("ui.months", "precisa de 12 meses");
+    }
+
+    each("stats", (s, p) => texts(s, ["v", "l"], p));
+    each("skills", (s, p) => { texts(s, ["t"], p); list(s, "l", p); });
+    each("projects", (s, p) => {
+      texts(s, ["name", "kind", "desc"], p); list(s, "tags", p);
+      ["repo", "live"].forEach((k) => { if (s[k] !== undefined && typeof s[k] !== "string") fail(`${p}.${k}`, "deve ser texto (ou remova o campo)"); });
+      if (s.image !== undefined) texts(s.image, ["src", "alt"], `${p}.image`);
+      if (s.case === undefined) return;
+      if (!Array.isArray(s.case) || !s.case.length) return fail(`${p}.case`, "lista obrigatória (ou remova o campo)");
+      s.case.forEach((c, i) => texts(c, ["t", "p"], `${p}.case[${i}]`));
+    });
+    each("education", (s, p) => texts(s, ["t", "o", "p"], p));
+    each("experience", (e, p) => {
+      texts(e, ["role", "org", "place"], p);
+      list(e, "bullets", p); list(e, "tags", p);
+      if (!isMonth(e.start)) fail(`${p}.start`, 'use o formato "AAAA-MM"');
+      if (e.end !== null && !isMonth(e.end)) fail(`${p}.end`, 'use "AAAA-MM" ou null');
+      if (isMonth(e.start) && isMonth(e.end) && e.end < e.start) fail(`${p}.end`, "anterior ao início");
+    });
+    return errors;
+  }
+
+  function validateAll(all) {
+    const errors = CONFIG.languages.flatMap((lang) => validate(all[lang], lang));
+    for (const key of ["stats", "skills", "projects", "education", "experience"]) {
+      const sizes = CONFIG.languages.map((l) => all[l][key]?.length);
+      if (new Set(sizes).size > 1) errors.push(`${key}: quantidade de itens diferente entre idiomas (${CONFIG.languages.map((l, i) => `${l}=${sizes[i]}`).join(", ")})`);
+    }
+    return errors;
+  }
+
+  /* ===================================================================
+     5. COMPONENTES (dados → elementos)
+     =================================================================== */
+  const kicker = (text) => h("div", { class: "card__kicker" }, text);
+  const chips = (items, raised = false) => h("ul", { class: raised ? "chips chips--raised" : "chips" },
+    items.map((t) => h("li", { class: "chip" }, t)));
+
+  const experienceCard = (e) => h("article", { class: "card card--soft" },
+    h("div", { class: "card__header" },
+      h("h3", { class: "card__title" }, e.role),
+      h("time", { class: "meta", datetime: e.start }, `${formatMonth(e.start)} ${state.ui.to} ${formatMonth(e.end)}`)),
+    h("div", { class: "card__header" },
+      h("span", { class: "card__org" }, e.org),
+      h("span", { class: "meta" }, e.place)),
+    h("ul", { class: "card__list" }, e.bullets.map((b) => h("li", {}, b))),
+    chips(e.tags));
+
+  const skillCard = (s) => h("div", { class: "skill" }, kicker(s.t), chips(s.l, true));
+
+  const caseStudy = (p, id) => h("div", { class: "case", id },
+    h("div", { class: "case__inner" },
+      h("div", { class: "case__list" }, p.case.map((c) => h("div", { class: "case__item" },
+        h("h4", { class: "case__label" }, c.t), h("p", {}, c.p))))));
+
+  const projectCard = (p, index) => {
+    const caseId = `case-${index}`;
+    const hasCase = Array.isArray(p.case) && p.case.length > 0;
+    const src = p.image ? safeUrl(p.image.src, { relative: true }) : null;
+    return h("article", { class: "card card--feature" },
+      src ? h("figure", { class: "card__media" }, h("img", { src, alt: p.image.alt, loading: "lazy", decoding: "async" })) : null,
+      kicker(p.kind),
+      h("h3", { class: "card__title" }, p.name),
+      h("p", { class: "meta meta--body" }, p.desc),
+      chips(p.tags),
+      hasCase ? caseStudy(p, caseId) : null,
+      h("div", { class: "card__actions" },
+        hasCase ? h("button", { class: "btn btn--sm btn--toggle", type: "button", "data-action": "toggle-case", "aria-expanded": "false", "aria-controls": caseId },
+          h("span", {}, state.ui.caseOpen)) : null,
+        p.live ? anchor({ url: p.live, label: state.ui.liveBtn, className: "btn btn--sm" }) : null,
+        p.repo ? anchor({ url: p.repo, label: state.ui.repoBtn, className: "btn btn--sm" }) : null));
+  };
+
+  const educationRow = (e) => h("div", { class: "row" },
+    h("div", {},
+      h("h3", { class: "row__title" }, e.t, e.live ? h("span", { class: "badge-live" }, state.ui.inProgress) : null),
+      h("span", { class: "row__org" }, e.o)),
+    h("span", { class: "meta" }, e.p));
+
+  const certificatesRow = (d) => {
+    const link = anchor({ url: d.links.certificates, className: "row row--link", label: "" });
+    link?.append(h("span", { class: "row__title" }, state.ui.certificates), h("span", { class: "meta" }, state.ui.certificatesAll));
+    return link;
+  };
+
+  /* Cada seção é descrita por dados: o menu e o HTML saem desta lista.
+     A ORDEM desta lista é a ordem da página; "key" liga a seção aos textos do idioma ("ui"). */
+  const SECTIONS = [
+    { id: "projetos", key: "projects", layout: "grid grid--feature", items: (d) => d.projects, card: projectCard },
+    { id: "experiencia", key: "experience", layout: "timeline", items: (d) => d.experience, card: experienceCard },
+    { id: "competencias", key: "skills", layout: "grid grid--skills", items: (d) => d.skills, card: skillCard },
+    { id: "formacao", key: "education", layout: "rows", quiet: true, items: (d) => d.education, card: educationRow, extra: (d) => [certificatesRow(d)] },
+  ];
+
+  const renderSection = (def, d) => h("section", { class: def.quiet ? "section section--quiet" : "section", id: def.id },
+    h("h2", { class: "section__title" }, state.ui.sections[def.key]),
+    h("div", { class: def.layout }, [...def.items(d).map(def.card), ...(def.extra ? def.extra(d) : [])].filter(Boolean)));
+
+  /* Botões de contato: definidos uma vez; no topo (hero) o WhatsApp é o CTA, no rodapé tudo é discreto. */
+  const btnClass = (variant) => (variant === "hero" ? "btn" : "btn btn--quiet");
+  const ACTIONS = {
+    whatsapp: (d, variant) => anchor({
+      url: `https://wa.me/${d.whatsapp}?text=${encodeURIComponent(state.ui.waMessage.replace("{name}", firstName(d)))}`,
+      label: variant === "hero" ? state.ui.whatsappHero : state.ui.whatsapp,
+      className: variant === "hero" ? "btn btn--primary" : btnClass(variant),
+    }),
+    copyEmail: (_, variant) => h("button", { class: btnClass(variant), type: "button", "data-action": "copy-email" }, state.ui.copyEmail),
+    linkedin: (d, variant) => anchor({ url: d.links.linkedin, label: "LinkedIn", className: btnClass(variant) }),
+    github: (d, variant) => anchor({ url: d.links.github, label: "GitHub", className: btnClass(variant) }),
+    instagram: (d, variant) => anchor({ url: d.links.instagram, label: "Instagram", className: btnClass(variant) }),
+    cv: (d, variant) => (d.links.cv ? anchor({ url: d.links.cv, label: state.ui.cv, className: btnClass(variant), relative: true, download: true }) : null),
+  };
+  const HERO_ACTIONS = ["whatsapp", "cv", "linkedin", "copyEmail"];
+  const FOOTER_ACTIONS = ["whatsapp", "copyEmail", "linkedin", "github", "instagram"];
+  const buildActions = (d, names, variant) => names.map((n) => ACTIONS[n](d, variant)).filter(Boolean);
+
+  const statCard = (s) => h("div", { class: "stats__item" },
+    h("strong", { class: "stats__value" }, s.v),
+    h("span", { class: "stats__label" }, s.l));
+
+  /* ===================================================================
+     6. DADOS ESTRUTURADOS (schema.org) PARA BUSCADORES E IAs
+     =================================================================== */
+  function injectJsonLd(d) {
+    const ld = {
+      "@context": "https://schema.org", "@type": "Person",
+      name: d.name, jobTitle: d.role, description: d.summary, email: d.email, telephone: d.phone,
+      address: { "@type": "PostalAddress", addressLocality: "Campina Grande", addressRegion: "PB", addressCountry: "BR" },
+      sameAs: [d.links.linkedin, d.links.github, d.links.instagram],
+      knowsAbout: [...new Set(d.skills.flatMap((s) => s.l).concat(d.experience.flatMap((e) => e.tags)))],
+      alumniOf: d.education.filter((e) => e.academic).map((e) => ({ "@type": "EducationalOrganization", name: e.o })),
+      hasOccupation: d.experience.map((e) => ({
+        "@type": "Role", roleName: e.role, startDate: e.start, endDate: e.end || undefined,
+        description: e.bullets.join(" "), skills: e.tags.join(", "),
+        member: { "@type": "Organization", name: e.org },
+      })),
+    };
+    $("ld")?.remove();
+    const script = h("script", { type: "application/ld+json", id: "ld" });
+    script.textContent = JSON.stringify(ld);
+    document.head.append(script);
+  }
+
+  /* ===================================================================
+     7. INTERAÇÕES
+     =================================================================== */
+  let toastTimer;
+  function toast(message) {
+    const el = $("toast");
+    el.textContent = message;
+    el.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("is-visible"), CONFIG.toastMs);
+  }
+
+  function flashCopied(button) {
+    if (!button || button.classList.contains("is-copied")) return;
+    const label = button.textContent;
+    button.style.minWidth = `${button.offsetWidth}px`;
+    button.classList.add("is-copied");
+    button.textContent = state.ui.copied;
+    setTimeout(() => { button.classList.remove("is-copied"); button.textContent = label; button.style.minWidth = ""; }, CONFIG.toastMs);
+  }
+
+  async function copyEmail(button) {
+    const { email } = state.d;
+    try {
+      await navigator.clipboard.writeText(email);
+      toast(`${state.ui.toastCopied} ${email}`);
+      flashCopied(button);
+    } catch {
+      location.href = `mailto:${email}`;
+    }
+  }
+
+  function toggleCase(button) {
+    const panel = $(button.getAttribute("aria-controls"));
+    const open = button.getAttribute("aria-expanded") !== "true";
+    button.setAttribute("aria-expanded", String(open));
+    panel.classList.toggle("is-open", open);
+    button.querySelector("span").textContent = open ? state.ui.caseClose : state.ui.caseOpen;
+  }
+
+  /* Entrada suave das seções: só na primeira carga e se o usuário não pediu menos movimento; sem JS tudo fica visível. */
+  function setupReveal() {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((entries, observer) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    document.querySelectorAll("#stats, .section__title, .section .card, .section .skill, .section .row").forEach((el) => {
+      el.style.setProperty("--i", Math.min([...el.parentElement.children].indexOf(el), 5));
+      el.classList.add("reveal");
+      io.observe(el);
+    });
+  }
+
+  /* Menu mobile acessível: aria-expanded, Esc fecha e devolve o foco, clique fora fecha. */
+  function initNav() {
+    const nav = $("nav"), toggle = $("nav-toggle");
+    const setOpen = (open) => { nav.classList.toggle("is-open", open); toggle.setAttribute("aria-expanded", String(open)); };
+    toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
+    nav.addEventListener("click", (e) => { if (e.target.closest(".nav__link")) setOpen(false); });
+    document.addEventListener("click", (e) => { if (!nav.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); toggle.focus(); }
+    });
+    window.matchMedia?.("(min-width: 861px)").addEventListener?.("change", (e) => { if (e.matches) setOpen(false); });
+  }
+
+  /* Destaca no menu a seção que está sendo lida. */
+  let spy;
+  function observeSections() {
+    if (!("IntersectionObserver" in window)) return;
+    spy?.disconnect();
+    spy = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      $("nav").querySelectorAll(".nav__link").forEach((l) => (l.hash === `#${entry.target.id}` ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current")));
+    }), { rootMargin: "-40% 0px -55% 0px" });
+    document.querySelectorAll("#inicio, main section[id], #contato").forEach((el) => spy.observe(el));
+  }
+
+  /* Botões de idioma e tema (o botão de idioma mostra a língua para a qual vai trocar). */
+  function updateTools() {
+    const other = state.lang === "pt" ? "en" : "pt";
+    const langBtn = $("lang-toggle");
+    langBtn.replaceChildren(icon(`flag-${other}`), h("span", {}, other.toUpperCase()));
+    langBtn.setAttribute("aria-label", state.ui.langSwitch);
+    langBtn.setAttribute("lang", other);
+    const dark = state.theme === "dark";
+    const themeBtn = $("theme-toggle");
+    themeBtn.replaceChildren(icon(dark ? "sun" : "moon"));
+    themeBtn.setAttribute("aria-label", dark ? state.ui.themeToLight : state.ui.themeToDark);
+  }
+
+  function setTheme(theme) {
+    state.theme = theme;
+    if (theme === "dark") document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+    store.set(CONFIG.storage.theme, theme);
+    updateTools();
+  }
+
+  function setLanguage(lang) {
+    state.lang = lang;
+    store.set(CONFIG.storage.lang, lang);
+    render(false);
+  }
+
+  function pickLanguage() {
+    const fromUrl = new URLSearchParams(location.search).get("lang");
+    if (CONFIG.languages.includes(fromUrl)) return fromUrl;
+    const saved = store.get(CONFIG.storage.lang);
+    if (CONFIG.languages.includes(saved)) return saved;
+    return (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+  }
+
+  /* ===================================================================
+     8. RENDERIZAÇÃO E INICIALIZAÇÃO
+     =================================================================== */
+  function applyStatic(ui) {
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = ui[el.dataset.i18n]; });
+    document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
+      const [attr, key] = el.dataset.i18nAttr.split(":");
+      el.setAttribute(attr, ui[key]);
+    });
+  }
+
+  function render(animate) {
+    const d = state.data[state.lang];
+    state.d = d; state.ui = d.ui;
+    document.documentElement.lang = state.lang === "pt" ? "pt-BR" : "en";
+    document.title = d.ui.pageTitle;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", d.ui.metaDescription);
+    applyStatic(d.ui);
+
+    const [first, ...rest] = d.name.split(" ");
+    $("hero-name").replaceChildren(h("span", { class: "text-accent" }, first), rest.length ? ` ${rest.join(" ")}` : "");
+    $("hero-role").textContent = d.role;
+    $("hero-status").textContent = d.status;
+    $("hero-summary").textContent = d.summary;
+    $("hero-focus").replaceChildren(...d.focus.map((t) => h("li", { class: "chip" }, t)));
+    $("hero-actions").replaceChildren(...buildActions(d, HERO_ACTIONS, "hero"));
+    $("stats").replaceChildren(...d.stats.map(statCard));
+    $("sections").replaceChildren(...SECTIONS.map((def) => renderSection(def, d)));
+    $("nav-list").replaceChildren(...[...SECTIONS.map((s) => [s.id, d.ui.nav[s.key]]), ["contato", d.ui.nav.contact]]
+      .map(([id, label]) => h("li", {}, h("a", { class: "nav__link", href: `#${id}` }, label))));
+    $("footer-actions").replaceChildren(...buildActions(d, FOOTER_ACTIONS, "footer"));
+    $("footer-note").textContent = `${d.location} · ${d.email} · ${d.phone} · © ${new Date().getFullYear()} ${d.name}`;
+
+    updateTools();
+    injectJsonLd(d);
+    observeSections();
+    if (animate) setupReveal();
+  }
+
+  function showErrors(messages) {
+    console.error("Portfólio: erro nos dados.", messages);
+    $("main").prepend(h("section", { class: "error-panel surface-soft", role: "alert" },
+      h("h2", { class: "error-panel__title" }, "Não foi possível carregar os dados do portfólio"),
+      h("ul", {}, messages.map((m) => h("li", {}, m))),
+      h("p", { class: "meta meta--body" }, "Corrija os blocos JSON de dados (data-pt e data-en) no index.html e recarregue a página.")));
+  }
+
+  function init() {
+    const all = {}, errors = [];
+    for (const lang of CONFIG.languages) {
+      try { all[lang] = JSON.parse($(`data-${lang}`)?.textContent ?? ""); }
+      catch (error) { errors.push(`[${lang}] JSON inválido: ${error.message}`); }
+    }
+    if (!errors.length) errors.push(...validateAll(all));
+    if (errors.length) return showErrors(errors);
+
+    state.data = all;
+    state.lang = pickLanguage();
+    state.theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+
+    document.addEventListener("click", (event) => {
+      const copyButton = event.target.closest('[data-action="copy-email"]');
+      if (copyButton) copyEmail(copyButton);
+      const caseButton = event.target.closest('[data-action="toggle-case"]');
+      if (caseButton) toggleCase(caseButton);
+    });
+    $("lang-toggle").addEventListener("click", () => setLanguage(state.lang === "pt" ? "en" : "pt"));
+    $("theme-toggle").addEventListener("click", () => setTheme(state.theme === "dark" ? "light" : "dark"));
+    initNav();
+    render(true);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
