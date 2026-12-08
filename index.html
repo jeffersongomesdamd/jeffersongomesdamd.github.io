@@ -155,7 +155,13 @@ img{max-width:100%;height:auto}
 .hero__role{font-size:var(--text-md);font-weight:var(--weight-semibold);margin:var(--space-4) 0 var(--space-3)}
 .hero__summary{font-size:var(--text-lead);color:var(--color-muted);max-width:36rem}
 .hero__focus{margin-top:var(--space-4)}
-.hero__photo{justify-self:center;width:min(100%,clamp(15rem,30vw,25rem));padding:.5rem;border-radius:var(--radius-xl);background:var(--color-surface);box-shadow:var(--shadow-raised)}
+@property --photo-angle{
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:0deg;
+}
+@keyframes photo-border-spin{to{--photo-angle:360deg}}
+.hero__photo{position:relative;isolation:isolate;justify-self:center;width:min(100%,clamp(15rem,30vw,25rem));padding:.5rem;border:2px solid transparent;border-radius:var(--radius-xl);background:linear-gradient(var(--color-surface),var(--color-surface)) padding-box,conic-gradient(from var(--photo-angle),var(--color-line) 0deg,var(--color-line) 205deg,var(--color-terracotta) 250deg,var(--color-copper) 295deg,var(--color-terracotta-deep) 330deg,var(--color-line) 360deg) border-box;box-shadow:var(--shadow-raised);animation:photo-border-spin 12s linear infinite}
 .hero__photo img{display:block;width:100%;height:auto;border-radius:calc(var(--radius-xl) - .5rem);background:var(--color-photo)}
 
 /* Estatísticas: um único painel com divisórias */
